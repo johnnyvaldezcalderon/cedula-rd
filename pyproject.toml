@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cedula-rd"
+version = "1.0.0"
+description = "Validación de cédula y RNC dominicanos. Sin dependencias."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Johnny Santiago Valdez Calderón", email = "jvaldez@bytewonders.com" }]
+keywords = ["cedula", "rnc", "dominicana", "dgii", "republica-dominicana", "validacion"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Spanish",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/johnnyvaldezcalderon/cedula-rd"
+Issues = "https://github.com/johnnyvaldezcalderon/cedula-rd/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cedula_rd"]
