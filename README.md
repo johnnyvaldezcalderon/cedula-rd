@@ -17,7 +17,8 @@ es_rnc("1-31-12345-6")          # False
 es_identificador_fiscal("40200700675")   # True
 ```
 
-Acepta el número con guiones, con espacios o pegado.
+Acepta el número con guiones, con espacios o pegado. Solo cuentan las cifras
+0-9: un superíndice o las cifras de otros alfabetos se ignoran.
 
 ## Instalación
 
