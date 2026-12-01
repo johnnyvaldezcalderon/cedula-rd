@@ -7,8 +7,11 @@ on:
 
 jobs:
   pytest:
-    runs-on: ubuntu-latest
+    # ubuntu-latest pasó a Ubuntu 26.04, que ya no trae Python 3.9 (fin de soporte): sin fijarlo, la versión mínima que
+    # declara pyproject.toml no se prueba.
+    runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.9", "3.11", "3.13"]
     steps:
