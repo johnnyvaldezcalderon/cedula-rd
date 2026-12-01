@@ -45,6 +45,26 @@ def test_normalizar(entrada, esperado):
     assert normalizar(entrada) == esperado
 
 
+def test_normalizar_solo_cuenta_las_cifras_ascii():
+    """Superíndices y cifras de otros alfabetos no son dígitos del número."""
+    assert normalizar("\u00b2001-0000000-9") == "00100000009"
+    assert normalizar("\u0660\u0660\u0661") == ""        # cifras arábigas orientales
+    assert normalizar("\uff10\uff10\uff11") == ""        # cifras de ancho completo
+
+
+@pytest.mark.parametrize("valor", [
+    "\u00b20100000009",                    # superíndice delante: antes lanzaba ValueError
+    "0\u00b2100000009",
+    "\u00b2311234567",
+    "\u0660" * 11,
+])
+def test_las_validaciones_nunca_lanzan(valor):
+    assert es_cedula(valor) in (True, False)
+    assert es_rnc(valor) in (True, False)
+    assert es_identificador_fiscal(valor) in (True, False)
+    assert tipo_de_identificador(valor) in ("cedula", "rnc", None)
+
+
 # --------------------------------------------------------------------------
 # Cédula
 # --------------------------------------------------------------------------
